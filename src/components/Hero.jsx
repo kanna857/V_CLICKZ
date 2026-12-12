@@ -60,7 +60,7 @@ function Hero() {
           <span className="vf-corner vf-br" aria-hidden="true" />
 
           <img
-            src="/images/photographer/hero-poster.jpg"
+            src={`${import.meta.env.BASE_URL}images/photographer/hero-poster.jpg`}
             alt="V_Clickz Photography Portfolio — Capture The Moment"
             className="hero-poster-img"
           />

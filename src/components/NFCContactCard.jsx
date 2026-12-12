@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import './NFCContactCard.css';
 
-const VCF_PATH = '/contact.vcf';
+const VCF_PATH = `${import.meta.env.BASE_URL}contact.vcf`;
 const VCF_FILENAME = 'contact.vcf';
 
 const NFC_SETUP_STEPS = [

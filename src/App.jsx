@@ -6,7 +6,7 @@ import Hero from './components/Hero';
 import PhotographerProfile from './components/PhotographerProfile';
 import NFCContactCard from './components/NFCContactCard';
 
-const VCF_PATH = '/contact.vcf';
+const VCF_PATH = `${import.meta.env.BASE_URL}contact.vcf`;
 const VCF_FILENAME = 'contact.vcf';
 
 function isAppleMobileDevice() {
@@ -89,7 +89,7 @@ function App() {
         {!introCompleted ? (
           <IntroVideo
             key="intro-video"
-            src="/videos/intro.mp4"
+            src={`${import.meta.env.BASE_URL}videos/intro.mp4`}
             onComplete={handleIntroComplete}
           />
         ) : (

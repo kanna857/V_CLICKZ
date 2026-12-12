@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import './IntroVideo.css';
 
-function IntroVideo({ src = '/videos/intro.mp4', onComplete }) {
+function IntroVideo({ src = `${import.meta.env.BASE_URL}videos/intro.mp4`, onComplete }) {
   const videoRef = useRef(null);
   const hasAttemptedPlayRef = useRef(false);
   const isMountedRef = useRef(false);

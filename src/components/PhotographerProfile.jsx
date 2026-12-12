@@ -142,7 +142,7 @@ function PhotographerProfile() {
 
             <div className="profile-image-wrap">
               <img
-                src="/images/photographer/portrait.jpg"
+                src={`${import.meta.env.BASE_URL}images/photographer/portrait.jpg`}
                 alt="Varun Goud — Photographer at V_CLICKZ Photography"
                 className="profile-portrait-img"
                 loading="lazy"
