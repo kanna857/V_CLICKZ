@@ -1,0 +1,621 @@
+.nfc-section {
+  position: relative;
+  width: 100%;
+  padding: clamp(4.5rem, 8vw, 6.5rem) clamp(1.25rem, 4vw, 2.5rem);
+  background: radial-gradient(circle at 50% 25%, #161108 0%, #070605 55%, #040404 100%);
+  border-top: 1px solid rgba(212, 175, 55, 0.16);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+.nfc-ambient-glow {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 92vw);
+  height: 400px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(212, 175, 55, 0.14) 0%,
+    rgba(212, 175, 55, 0.03) 50%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.nfc-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.nfc-header {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.nfc-eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+}
+
+.nfc-rule {
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.85), transparent);
+}
+
+.nfc-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: var(--gold-primary);
+}
+
+.nfc-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #fff4d2 0%, #e8c468 48%, #c79c32 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nfc-subtitle {
+  margin: 0 auto;
+  max-width: 540px;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.nfc-card {
+  position: relative;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(24, 19, 11, 0.94) 0%,
+    rgba(11, 10, 8, 0.97) 55%,
+    rgba(6, 6, 6, 0.99) 100%
+  );
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  box-shadow:
+    0 28px 75px rgba(0, 0, 0, 0.78),
+    0 0 42px rgba(212, 175, 55, 0.12);
+}
+
+.nfc-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: rgba(240, 210, 122, 0.8);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.nfc-corner-tl {
+  top: 12px;
+  left: 12px;
+  border-width: 2px 0 0 2px;
+}
+
+.nfc-corner-tr {
+  top: 12px;
+  right: 12px;
+  border-width: 2px 2px 0 0;
+}
+
+.nfc-corner-bl {
+  bottom: 12px;
+  left: 12px;
+  border-width: 0 0 2px 2px;
+}
+
+.nfc-corner-br {
+  bottom: 12px;
+  right: 12px;
+  border-width: 0 2px 2px 0;
+}
+
+.nfc-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.nfc-card-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.nfc-brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.nfc-brand-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--gold-light);
+}
+
+.nfc-brand-sub {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  color: var(--text-secondary);
+  margin-top: 0.15rem;
+}
+
+.nfc-chip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--gold-light);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.nfc-card-body {
+  padding: 1.75rem 0;
+  text-align: left;
+}
+
+.nfc-identity {
+  margin-bottom: 1.4rem;
+}
+
+.nfc-person-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 2.55rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.nfc-person-org {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: var(--gold-primary);
+}
+
+.nfc-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.nfc-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.92rem 1.05rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  color: var(--text-primary);
+}
+
+.nfc-detail-wide {
+  grid-column: 1 / -1;
+}
+
+.nfc-detail-link {
+  text-decoration: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.nfc-detail-link:hover {
+  border-color: rgba(212, 175, 55, 0.55);
+  background: rgba(212, 175, 55, 0.07);
+}
+
+.nfc-detail-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.nfc-detail-label {
+  display: block;
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.nfc-detail-value {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  margin-top: 0.18rem;
+}
+
+.nfc-primary-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.35rem;
+  margin-bottom: 1.35rem;
+}
+
+.nfc-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5dd95 0%, #d4af37 52%, #b08424 100%);
+  color: #080808;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 14px 36px rgba(212, 175, 55, 0.34),
+    0 0 24px rgba(212, 175, 55, 0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nfc-save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 42px rgba(212, 175, 55, 0.48),
+    0 0 32px rgba(212, 175, 55, 0.26);
+}
+
+.nfc-save-btn:focus-visible,
+.floating-save-btn:focus-visible,
+.nfc-confirm-btn:focus-visible,
+.nfc-action-btn:focus-visible,
+.nfc-guide-toggle:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.nfc-direct-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  padding: 0.5rem 0.25rem;
+  transition: color 0.2s ease;
+}
+
+.nfc-direct-link:hover {
+  color: var(--gold-light);
+}
+
+.nfc-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.14);
+}
+
+.nfc-quick-actions-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.nfc-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  padding: 0.74rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.26);
+  background: rgba(14, 12, 9, 0.82);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.nfc-action-btn svg {
+  color: var(--gold-primary);
+  flex-shrink: 0;
+}
+
+.nfc-action-btn:hover:not(.is-handle-only) {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.65);
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--gold-light);
+}
+
+.nfc-action-btn.is-handle-only {
+  color: var(--text-secondary);
+  border-style: dashed;
+  font-size: 0.72rem;
+}
+
+.nfc-instruction-banner {
+  margin-top: 1.4rem;
+  padding: 0.9rem 1.15rem;
+  border-radius: 12px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  text-align: left;
+}
+
+.nfc-instruction-banner.is-confirmed {
+  background: rgba(212, 175, 55, 0.16);
+  border-color: rgba(240, 210, 122, 0.65);
+}
+
+.nfc-instruction-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--gold-light);
+}
+
+.nfc-confirm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 210, 122, 0.55);
+  background: rgba(8, 8, 8, 0.72);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nfc-confirm-btn:hover {
+  background: rgba(212, 175, 55, 0.24);
+  border-color: var(--gold-light);
+}
+
+.nfc-admin-guide {
+  margin-top: 1.5rem;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  background: rgba(10, 9, 8, 0.86);
+  overflow: hidden;
+  text-align: left;
+}
+
+.nfc-guide-toggle {
+  width: 100%;
+  padding: 0.95rem 1.25rem;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nfc-guide-toggle:hover {
+  color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.nfc-guide-toggle-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.nfc-guide-toggle-left svg {
+  color: var(--gold-primary);
+}
+
+.nfc-chevron {
+  transition: transform 0.25s ease;
+}
+
+.nfc-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.nfc-guide-panel {
+  overflow: hidden;
+}
+
+.nfc-guide-inner {
+  padding: 0.25rem 1.35rem 1.35rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.14);
+}
+
+.nfc-guide-steps {
+  margin: 1rem 0 0.9rem;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.nfc-guide-note {
+  margin: 0;
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+  border-left: 2px solid var(--gold-primary);
+  background: rgba(212, 175, 55, 0.06);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.floating-save-dock {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+  pointer-events: none;
+}
+
+.floating-save-dock > * {
+  pointer-events: auto;
+}
+
+.floating-save-toast {
+  max-width: 310px;
+  padding: 0.72rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(12, 10, 8, 0.96);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+  color: var(--gold-light);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  backdrop-filter: blur(12px);
+}
+
+.floating-toast-close {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-toast-close:hover {
+  color: #ffffff;
+}
+
+.floating-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.86rem 1.38rem;
+  border: 1px solid rgba(255, 240, 190, 0.65);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5dd95 0%, #d4af37 55%, #b08424 100%);
+  color: #070707;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.75),
+    0 0 26px rgba(212, 175, 55, 0.35);
+  transition: box-shadow 0.25s ease;
+}
+
+.floating-save-btn:hover {
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.8),
+    0 0 36px rgba(212, 175, 55, 0.52);
+}
+
+@media (max-width: 760px) {
+  .nfc-quick-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .nfc-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nfc-save-btn {
+    width: 100%;
+  }
+
+  .nfc-quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .floating-save-btn {
+    padding: 0.78rem 1.15rem;
+    font-size: 0.74rem;
+  }
+}
